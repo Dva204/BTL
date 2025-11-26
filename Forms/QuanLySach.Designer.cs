@@ -618,7 +618,7 @@ namespace BTLLTTQ
             Controls.Add(pnlMain);
             Controls.Add(pnlBottom);
             Controls.Add(pnlTop);
-            FormBorderStyle = FormBorderStyle.None;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(4, 5, 4, 5);
             Name = "QuanLySach";
             StartPosition = FormStartPosition.CenterScreen;

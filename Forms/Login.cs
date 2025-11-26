@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BTLLTTQ.SupportClasses;
 using Microsoft.Data.SqlClient;
 namespace BTLLTTQ.Forms
 {
@@ -18,6 +19,7 @@ namespace BTLLTTQ.Forms
         }
         private void Login_Load(object sender, EventArgs e)
         {
+        //    ThemeManager.ApplyTheme(this);
             txtPass.PasswordChar = '•';
         }                
         private void textBox1_TextChanged(object sender, EventArgs e)

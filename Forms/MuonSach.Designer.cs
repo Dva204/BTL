@@ -72,6 +72,7 @@
             txtHoTen = new Label();
             label6 = new Label();
             backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
+            panel1 = new Panel();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             groupBox2.SuspendLayout();
@@ -81,16 +82,18 @@
             groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvView2).BeginInit();
             groupBox3.SuspendLayout();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl1
             // 
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
-            tabControl1.Location = new Point(35, 22);
+            tabControl1.Dock = DockStyle.Fill;
+            tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1452, 741);
+            tabControl1.Size = new Size(1501, 791);
             tabControl1.TabIndex = 0;
             // 
             // tabPage1
@@ -100,7 +103,7 @@
             tabPage1.Location = new Point(4, 30);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(1444, 707);
+            tabPage1.Size = new Size(1493, 757);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Phiếu mượn";
             tabPage1.UseVisualStyleBackColor = true;
@@ -295,7 +298,7 @@
             tabPage2.Location = new Point(4, 30);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1444, 707);
+            tabPage2.Size = new Size(1493, 757);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Quản lý người mượn ";
             tabPage2.UseVisualStyleBackColor = true;
@@ -502,13 +505,22 @@
             label6.TabIndex = 0;
             label6.Text = "Mã người mượn:";
             // 
+            // panel1
+            // 
+            panel1.Controls.Add(tabControl1);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(0, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(1501, 791);
+            panel1.TabIndex = 1;
+            // 
             // frmQuanLy
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
             ClientSize = new Size(1501, 791);
-            Controls.Add(tabControl1);
+            Controls.Add(panel1);
             Name = "frmQuanLy";
             Text = "Quản Lý Mượn Sách ";
             Load += frmQuanLy_Load;
@@ -525,6 +537,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvView2).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
+            panel1.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -574,5 +587,6 @@
         private TextBox txtPhieuMuon;
         private Label label1;
         private Button btnLamMoiMuon;
+        private Panel panel1;
     }
 }

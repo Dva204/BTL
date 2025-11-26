@@ -1,8 +1,8 @@
 using System;
 using System.Data;
-using System.Data.SqlClient;
 using System.Collections.Generic;
 using Microsoft.Data.SqlClient;
+
 
 namespace BTLLTTQ.SupportClasses
 {

@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Data;
-using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
+using BTLLTTQ.SupportClasses;
+using Microsoft.Data.SqlClient;
 
 namespace BTLLTTQ { 
     public partial class frmThongKe : Form
@@ -16,6 +17,7 @@ namespace BTLLTTQ {
 
         private void frmThongKe_Load(object sender, EventArgs e)
         {
+            //ThemeManager.ApplyTheme(this);
             LoadTongQuanStats();
             PopulateReportComboBox();
             PopulateChartComboBox(); // <-- HÀM MỚI

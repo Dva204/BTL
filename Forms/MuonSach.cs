@@ -20,6 +20,7 @@ namespace BTLLTTQ
 
         private void frmQuanLy_Load(object sender, EventArgs e)
         {
+            //ThemeManager.ApplyTheme(this);
             LoadDataToDataGridViews();
             LoadDataNguoiMuon();
             ClearInputControls();
@@ -135,14 +136,14 @@ namespace BTLLTTQ
             try
             {
                 // 1. Kiểm tra và thêm Sinh Viên nếu chưa tồn tại
-                if (db.DocBang($"SELECT MaSV FROM SinhVien WHERE MaSV='{maSV}'").Rows.Count == 0)
-                {
-                    string sqlInsertSV = $"INSERT INTO SinhVien(MaSV) VALUES('{maSV}')";
-                    db.CapNhatDuLieu(sqlInsertSV);
-                }
+                //if (db.DocBang($"SELECT MaSV FROM SinhVien WHERE MaSV='{maSV}'").Rows.Count == 0)
+                //{
+                //    string sqlInsertSV = $"INSERT INTO SinhVien(MaSV) VALUES('{maSV}')";
+                //    db.CapNhatDuLieu(sqlInsertSV);
+                //}
 
                 // 2. Thêm Phiếu Mượn
-                string sqlInsertPM = $"INSERT INTO PhieuMuon(MaPhieuMuon, MaSV, NgayMuon, HanTra, GhiChu) VALUES('{maPhieuMuon}','{maSV}', '{ngayMuon}', '{ngayTra}', N'')";
+                string sqlInsertPM = $"INSERT INTO PhieuMuon(MaSV, MaPhieuMuon, NgayMuon, HanTra) VALUES('{maSV}','{maPhieuMuon}', '{ngayMuon}', '{ngayTra}')";
                 db.CapNhatDuLieu(sqlInsertPM);
 
                 // 3. Lấy MaPhieuMuon mới nhất
@@ -396,14 +397,14 @@ namespace BTLLTTQ
             try
             {
                 // Kiểm tra trùng mã trước khi thêm
-                if (db.DocBang($"SELECT MaSV FROM PhieuMuon  WHERE MaSV = '{maSV}'").Rows.Count > 0)
+                if (db.DocBang($"SELECT MaSV FROM PhieuMuon WHERE MaSV = '{maSV}'").Rows.Count > 0)
                 {
                     MessageBox.Show("Mã Người Mượn đã tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-                string sqlInsert = $"INSERT INTO SinhVien ( HoTen, Lop, Khoa, NgayCap, HanSuDung, GioiTinh, SoDienThoai) " +
-                                    $"VALUES (N'{hoTen}',  N'{lop}', N'{khoa}', '{ngayCap}', '{hanSD}', N'{gioiTinh}', '{sdt}')";
+                string sqlInsert = $"INSERT INTO SinhVien (MaSV, HoTen, Lop, Khoa, NgayCap, HanSuDung, GioiTinh, SoDienThoai) " +
+                                    $"VALUES (N'{maSV}',N'{hoTen}',  N'{lop}', N'{khoa}', '{ngayCap}', '{hanSD}', N'{gioiTinh}', '{sdt}')";
                 db.CapNhatDuLieu(sqlInsert);
 
                 MessageBox.Show("Thêm Người Mượn thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);

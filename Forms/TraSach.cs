@@ -17,6 +17,7 @@ namespace BTLLTTQ
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            //ThemeManager.ApplyTheme(this);
             dtpNgayTra.Value = DateTime.Now;
 
             // Gắn sự kiện
@@ -215,28 +216,49 @@ namespace BTLLTTQ
                     return;
                 }
 
+                // ❗️ Lấy mã phiếu mượn từ dòng đầu tiên
+                string maPhieuMuon = dsChon[0].Cells["MaPhieuMuon"].Value.ToString();
+
+                decimal tongTienPhat = 0;
+
+                // Tính tổng tiền phạt
+                if (!string.IsNullOrEmpty(txtPhiPhat.Text))
+                    tongTienPhat = Convert.ToDecimal(txtPhiPhat.Text.Replace(",", ""));
+
+                string ghiChu = txtGhiChu.Text;
+
+                // =========================================
+                // ✔ BƯỚC 1: TẠO 1 PHIẾU TRẢ DUY NHẤT
+                // =========================================
+                string sqlInsertPhieuTra = $@"
+            INSERT INTO PhieuTra (MaPhieuMuon, NgayTra, TienPhat, GhiChu)
+            VALUES ({maPhieuMuon}, '{dtpNgayTra.Value:yyyy-MM-dd}', {tongTienPhat}, N'{ghiChu}');
+            SELECT SCOPE_IDENTITY();";
+
+                DataTable dtPT = db.DocBang(sqlInsertPhieuTra);
+                int maPhieuTra = Convert.ToInt32(dtPT.Rows[0][0]); // Lấy mã phiếu trả vừa tạo
+
+
+                // =========================================
+                // ✔ BƯỚC 2: THÊM NHIỀU CHI TIẾT PHIẾU TRẢ
+                // =========================================
                 foreach (var row in dsChon)
                 {
-                    string maPhieuMuon = row.Cells["MaPhieuMuon"].Value.ToString();
                     string maSach = row.Cells["MaSach"].Value.ToString();
-                    decimal tienPhat = string.IsNullOrEmpty(txtPhiPhat.Text) ? 0 : Convert.ToDecimal(txtPhiPhat.Text.Replace(",", ""));
-                    string ghiChu = txtGhiChu.Text;
 
-                    string sqlPhieuTra = $@"
-                INSERT INTO PhieuTra (MaPhieuMuon, NgayTra, TienPhat, GhiChu)
-                VALUES ({maPhieuMuon}, '{dtpNgayTra.Value:yyyy-MM-dd}', {tienPhat}, N'{ghiChu}');
-                DECLARE @MaPhieuTra INT = SCOPE_IDENTITY();
+                    string sqlCT = $@"
                 INSERT INTO ChiTietPhieuTra (MaPhieuTra, MaSach, SoLuong, TinhTrang)
-                VALUES (@MaPhieuTra, '{maSach}', 1, N'Tốt');
+                VALUES ({maPhieuTra}, '{maSach}', 1, N'Tốt');
+
                 UPDATE Sach SET ChoMuon = 0 WHERE MaSach = '{maSach}';
             ";
 
-                    db.CapNhatDuLieu(sqlPhieuTra);
-
+                    db.CapNhatDuLieu(sqlCT);
                 }
 
                 MessageBox.Show("Trả sách thành công!");
                 LoadDanhSachMuon();
+                btnLamMoi_Click(sender, e);
             }
             catch (Exception ex)
             {
@@ -274,6 +296,11 @@ namespace BTLLTTQ
             {
                 this.Close();
             }
+        }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

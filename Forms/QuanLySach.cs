@@ -20,6 +20,7 @@ namespace BTLLTTQ
 
         private void FormMain_Load(object sender, EventArgs e)
         {
+            //ThemeManager.ApplyTheme(this);
             try
             {
                 // Khởi tạo DatabaseHelper trong Form_Load để có thể catch exception

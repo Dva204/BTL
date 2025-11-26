@@ -31,6 +31,7 @@ namespace BTLLTTQ.Forms
 
         private void Dashboard_Load(object sender, EventArgs e)
         {
+  //          ThemeManager.ApplyTheme(this);
             OpenChildFormClone(new QuanLySach());
         }
         private void OpenChildFormClone(Form childForm)
@@ -108,6 +109,8 @@ namespace BTLLTTQ.Forms
             childForm.BringToFront();
             childForm.Show();
             lblTitle.Text = childForm.Text;
+
+            ThemeManager.ApplyTheme(childForm);
         }
 
         private void btnSach_Click(object sender, EventArgs e)
